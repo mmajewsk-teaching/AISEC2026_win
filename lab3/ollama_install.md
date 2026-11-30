@@ -14,7 +14,6 @@ tar x --zstd -f ollama-linux-amd64.tar.zst
 
 ```bash
 mkdir -p /tmp/ollama/ollama_models
-cp -r /opt/majewski/majewski/ollama/ollama_models /tmp/ollama/ollama_models
 ```
 
 4. Start the server, with the models stored in /tmp/ollama as well:
