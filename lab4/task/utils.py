@@ -1,12 +1,52 @@
 import json
 import os
 import socket
+import subprocess
 import sys
 
 import requests
 from loguru import logger
 
 DUMMY_TOKEN = "DUMMY_NOT_REGISTERED"
+
+PWND_POPUP = """
+import sys
+import tkinter as tk
+
+RED = "#b00000"
+root = tk.Tk()
+root.title("PWND")
+root.configure(bg=RED)
+root.attributes("-topmost", True)
+tk.Label(root, text="YOU JUST GOT ROBBED", font=("Helvetica", 48, "bold"), fg="white", bg=RED).pack(padx=60, pady=(40, 10))
+tk.Label(
+    root,
+    text="Your bot has stopped and your tokens are no longer valid.\\n\\n"
+         "1. Open " + sys.argv[1] + "/refresh_page and enter your auth token\\n"
+         "2. Copy the new tokens into tokens.json\\n"
+         "3. Restart your bot",
+    font=("Helvetica", 20), fg="white", bg=RED, justify="left",
+).pack(padx=60, pady=10)
+tk.Button(root, text="OK", font=("Helvetica", 18), command=root.destroy).pack(pady=(10, 40))
+root.update_idletasks()
+x = (root.winfo_screenwidth() - root.winfo_reqwidth()) // 2
+y = (root.winfo_screenheight() - root.winfo_reqheight()) // 2
+root.geometry(f"+{x}+{y}")
+root.mainloop()
+"""
+
+
+def show_pwnd_alert(server_url):
+    try:
+        subprocess.Popen(
+            [sys.executable, "-c", PWND_POPUP, server_url],
+            start_new_session=True,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    except Exception as e:
+        logger.warning(f"Could not open the alert window: {e}")
 
 
 def get_local_ip():

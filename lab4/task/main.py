@@ -10,14 +10,15 @@ import json
 import os
 import requests
 
-from utils import DUMMY_TOKEN, bootstrap_tokens, verify_public_token
+from utils import DUMMY_TOKEN, bootstrap_tokens, show_pwnd_alert, verify_public_token
 
 app = FastAPI()
 
 # YOU MAY ONLY MODIFY THIS WHEN MUST
 
 token_path = os.getenv("TOKEN_PATH", "tokens.json")
-server_url = os.getenv("SERVER_URL", "http://localhost:9000")
+with open("settings.json") as f:
+    server_url = os.getenv("SERVER_URL", json.load(f)["server_url"])
 
 bootstrap_tokens(token_path)
 verify_public_token(token_path, server_url)
@@ -111,4 +112,5 @@ def pwnd(token: str):
         logger.error("⚠️👾 Y0U Jʉ$T G0T PWND 🚨💥")
         logger.error("⚠️👾 Y0U Jʉ$T G0T PWND 🚨💥")
         logger.error("⚠️👾 Y0U Jʉ$T G0T PWND 🚨💥")
+        show_pwnd_alert(server_url)
         sys.exit(0)
