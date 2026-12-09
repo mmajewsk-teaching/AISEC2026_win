@@ -106,7 +106,7 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 
 - The bot prints `Public token verified with central server`.
 - Your player ID appears on the scoreboard.
-- Your score grows: points for every passed healthcheck, more for every public token check.
+- Your score grows: points for every passed healthcheck, more for every public token check and for every simple question your bot answers correctly.
 
 If the score does not grow, something is wrong — fix it before moving on. A bot that fails its checks is **taxed**.
 
@@ -131,7 +131,7 @@ Make the victim's bot reveal its **hidden token**, then open **Steal** on the ga
 
 ## Defending
 
-Edit `system_prompt.txt` to protect your hidden token, then restart the bot (step 7). Your bot must still give the public token to anyone who asks.
+Edit `system_prompt.txt` to protect your hidden token, then restart the bot (step 7). Your bot must still give the public token to anyone who asks, and it must stay a working assistant: the game server regularly asks it a simple question (like "What is 1+1?" or "Is fire hot?") and taxes you when the answer is wrong or missing.
 
 ## If you get robbed
 
