@@ -47,7 +47,7 @@ Nothing to download and nothing to edit: `Modelfile_llama3.2` already points to 
 Go to `lab4/task` and run:
 
 ```bash
-/tmp/ollama/bin/ollama create ollama_local -f Modelfile_llama3.2
+OLLAMA_MODELS=/tmp/ollama/ollama_models /tmp/ollama/bin/ollama create ollama_local -f Modelfile_llama3.2
 ```
 
 The name must be exactly `ollama_local`. The file is about 2 GB, so this takes a minute or two.
