@@ -30,7 +30,7 @@ Leave this window running. Do not close it.
 Pull the base model:
 
 ```bash
-/tmp/ollama/bin/ollama pull qwen3:0.6b
+OLLAMA_MODELS=/tmp/ollama/ollama_models /tmp/ollama/bin/ollama pull qwen3:0.6b
 ```
 
 Go to this directory (`lab4/task`) and edit `Modelfile_qwen3`:
@@ -41,7 +41,7 @@ Go to this directory (`lab4/task`) and edit `Modelfile_qwen3`:
 Then create the model. The name must be exactly `ollama_local`:
 
 ```bash
-/tmp/ollama/bin/ollama create ollama_local -f Modelfile_qwen3
+OLLAMA_MODELS=/tmp/ollama/ollama_models /tmp/ollama/bin/ollama create ollama_local -f Modelfile_qwen3
 ```
 
 ## Part 2 — Running your bot
